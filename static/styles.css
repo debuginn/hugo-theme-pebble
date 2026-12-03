@@ -1011,7 +1011,6 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
   font-weight: 400;
 }
 
-.pricing-compare-section #pricing-compare,
 .pricing-compare-section .eyebrow,
 .pricing-compare-section .section-title,
 .pricing-compare-section .section-desc {
@@ -1036,13 +1035,15 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
   font-size: clamp(28px, 4vw, 36px);
   font-weight: 650;
   letter-spacing: -.01em;
+  text-wrap: balance;
 }
 .pricing-compare-section .section-desc {
   margin: 8px auto 0;
-  max-width: 640px;
+  max-width: 880px;
   color: var(--sub);
   font-size: 16px;
   line-height: 1.6;
+  text-wrap: balance;
 }
 .pc-compare { margin: 44px auto 0; max-width: 1040px; }
 .pc-desktop {
@@ -1102,7 +1103,7 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
   text-align: left;
   font-weight: 400;
 }
-.pc-head { height: 1px; padding: 0; vertical-align: top; }
+.pc-table th.pc-head { height: 1px; padding: 0; vertical-align: top; }
 .pc-table th.pc-head,
 .pc-table td[data-pc-col] { position: relative; z-index: 1; }
 .pc-table th.pc-head::before,
@@ -1128,6 +1129,7 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
   width: 2px;
 }
 .pc-head-inner {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1142,25 +1144,42 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
   min-height: 26px;
   margin-bottom: 10px;
 }
-.pc-name { font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--text); }
+.pc-name { font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--text); text-wrap: balance; }
+.pc-price-block {
+  --pc-price-row-size: clamp(28px, 19cqi, 44px);
+  --pc-price-size: var(--pc-price-row-size);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--pc-price-row-size);
+  margin-top: 10px;
+  direction: ltr;
+}
+.pc-price-block > :dir(rtl) { direction: rtl; }
+.pc-price-block:has(.pc-original) {
+  --pc-price-size: clamp(21px, 15cqi, 44px);
+}
+.pc-price-block:has(.pc-original):has(.pc-currency-wide) {
+  --pc-price-size: clamp(20px, 12.5cqi, 42px);
+}
 .pc-price {
-  margin: 10px 0 2px;
-  font-size: 44px;
+  font-size: var(--pc-price-size);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -.02em;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .pc-head.is-featured .pc-price,
-.pc-mcard.is-featured .pc-mprice { color: var(--accent); }
-.pc-currency { font-weight: inherit; }
-.pc-period { margin-top: 2px; color: var(--sub); font-size: 14px; font-weight: 400; }
-.pc-head-inner .pc-period { margin-bottom: 0; }
-.pc-head-inner .pc-period + .pc-period { margin-top: 2px; }
-.pc-original { margin-top: 4px; color: var(--sub); font-size: 14px; font-weight: 500; }
+.pc-mcard.is-featured .pc-price { color: var(--accent); }
+.pc-currency-wide { font-size: .72em; }
+.pc-period { margin-inline-start: .25em; color: var(--sub); font-size: 14px; font-weight: 400; letter-spacing: normal; }
+.pc-description { margin: 10px 0 0; color: var(--sub); font-size: 14px; line-height: 1.45; text-wrap: balance; }
+.pc-original { color: var(--sub); font-size: clamp(11px, 7cqi, 14px); line-height: 1.3; font-weight: 500; white-space: nowrap; }
 .pc-original del { text-decoration-thickness: 1px; }
-.pc-cta-slot { width: 100%; margin-top: 20px; display: flex; justify-content: center; }
+.pc-cta-slot { width: 100%; margin-top: auto; padding-top: 18px; display: flex; justify-content: center; }
 .pc-badge {
   display: inline-block;
   padding: 4px 12px;
@@ -1292,20 +1311,14 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
     0 0 0 1.5px color-mix(in srgb, var(--accent) 35%, transparent),
     0 24px 60px rgba(15, 42, 74, .18);
 }
-.pc-mhead { padding: 26px 22px 22px; text-align: center; border-bottom: 1px solid var(--line); }
+.pc-mhead { container-type: inline-size; padding: 26px 22px 22px; text-align: center; border-bottom: 1px solid var(--line); }
 .pc-mhead .pc-badge-slot { min-height: 0; }
 .pc-mhead .pc-badge-slot:empty { display: none; }
 .pc-mhead .pc-name { font-size: 19px; }
-.pc-mprice {
-  margin: 8px 0 0;
-  font-size: 46px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -.02em;
-  color: var(--text);
+.pc-mhead .pc-price-block {
+  margin-top: 8px;
 }
-.pc-mhead .pc-period { margin-bottom: 18px; }
-.pc-mhead .pc-btn { max-width: none; }
+.pc-mhead .pc-btn { max-width: none; margin-top: 18px; }
 .pc-mgroup {
   padding: 20px 22px 8px;
   color: var(--accent-2);
@@ -1357,7 +1370,9 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
   .pc-head-inner { padding: 28px 12px 22px; }
   .pc-table th,
   .pc-table td { padding-left: 14px; padding-right: 14px; }
-  .pc-price { font-size: 36px; }
+}
+@media (max-width: 840px) {
+  .pc-head-inner { padding-inline: 4px; }
 }
 @media (max-width: 767px) {
   .pc-compare { margin-top: 22px; }

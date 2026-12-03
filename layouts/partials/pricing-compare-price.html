@@ -1,12 +1,21 @@
 {{- $col := .col -}}
+{{- $pricing := .pricing -}}
 {{- $price := $col.price -}}
 {{- $key := $col.priceKey -}}
 {{- if in (slice "yearly" "lifetime") $key -}}
-  {{- $price = index .pricing $key -}}
+  {{- $price = index $pricing $key -}}
 {{- end -}}
 {{- $schedule := partialCached "pricing-schedule.html" site site.Language.Lang -}}
-{{- if and $key (index $schedule $key) -}}
-  <span data-scheduled-price="{{ $key }}">{{ $price }}</span>
-{{- else -}}
-  {{- $price -}}
-{{- end -}}
+<div class="pc-price-block">
+  <div class="pc-price"><span class="pc-currency{{ if gt (strings.RuneCount $pricing.currency) 2 }} pc-currency-wide{{ end }}">{{ $pricing.currency }}</span>
+    {{- if and $key (index $schedule $key) -}}
+      <span data-scheduled-price="{{ $key }}">{{ $price }}</span>
+    {{- else -}}
+      {{- $price -}}
+    {{- end -}}
+    {{- with $col.suffix }}<span class="pc-period">{{ . }}</span>{{- end -}}
+  </div>
+  {{- if and (eq $key "lifetime") $pricing.lifetimeOriginal (ne (printf "%v" $pricing.lifetimeOriginal) (printf "%v" $price)) }}
+  <div class="pc-original"><del>{{ $pricing.currency }}{{ $pricing.lifetimeOriginal }}</del></div>
+  {{- end }}
+</div>
