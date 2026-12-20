@@ -74,7 +74,7 @@
   color: var(--link);
   background: var(--tone-active);
 }
-:root :is(.pc-strong, .pc-head.is-featured .pc-price, .pc-mcard.is-featured .pc-price, .footer-ai-tag) {
+:root :is(.pc-strong, .pc-head.is-featured .pc-price, .pc-mcard.is-featured .pc-price, .footer-pill) {
   color: var(--link);
 }
 :root .pc-desktop,
