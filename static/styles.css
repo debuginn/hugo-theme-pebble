@@ -2122,7 +2122,7 @@ body[data-lang="zh-Hant"] .social-set-hant {
 
 @media (max-width: 640px) {
   .topbar { padding-top: 12px; }
-  .top-pill { padding: 8px 12px; border-radius: 20px; }
+  .top-pill { padding: 8px 12px; }
   .mode-btn { display: none; }
   .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
   .header-lang-dropdown { display: inline-flex; }
