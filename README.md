@@ -376,6 +376,12 @@ Supported language route keys in the theme:
 
 ## Parameters
 
+### `params.theme`
+
+Set `version` to the Pebble release your site uses, for example `"v1.2.0"`.
+The footer displays this value next to the theme name. When upgrading a
+submodule, update this field alongside the pinned commit.
+
 ### `params.assets`
 
 - `brandName`: brand name used in metadata and UI
@@ -385,6 +391,7 @@ Supported language route keys in the theme:
 - `navLogos`: optional ordered list of square images for the navigation bar. The first image appears immediately. The remaining images load individually as the logo rotates. This list takes precedence over `logo` and `logoDark` in the navigation bar only. The footer and favicon keep their original images.
 - `navLogoIntervalMs`: time between changes in milliseconds, default 5000, minimum 1000. Rotation pauses when the tab is hidden, the link has focus, the pointer is over the link or the visitor prefers reduced motion. A single image remains static.
 - `downloadQr`: QR image shown in the footer
+- `screenshotFrame`: set to `"phone"` to frame screenshots that provide both `src` and `srcDark`. Use unframed images for these pairs.
 - `version`: optional static asset version string appended to `/styles.css` and `/app.js`
 
 ### `params.contact`
