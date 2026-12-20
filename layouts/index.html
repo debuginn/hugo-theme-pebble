@@ -205,7 +205,7 @@
           <article class="activity-slide{{ if $selected }} is-active{{ end }}" data-activity-slide="{{ $index }}" style="--activity-accent: {{ $accent }};"{{ if not $selected }} aria-hidden="true" inert{{ end }}{{ if $pending }} hidden{{ end }}>
             <div class="activity-poster-stage">
               <div class="activity-poster-glow" aria-hidden="true"></div>
-              <figure class="activity-poster-card">
+              <figure class="activity-poster-card"{{ if $poster }} style="aspect-ratio: {{ $posterWidth }} / {{ $posterHeight }};"{{ end }}>
                 {{- if $poster }}
                 <img src="{{ $poster }}" alt="{{ $posterAlt }}" width="{{ $posterWidth }}" height="{{ $posterHeight }}" decoding="async" loading="{{ if $pending }}lazy{{ else }}eager{{ end }}" />
                 {{- else }}

@@ -717,13 +717,13 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
 }
 
 @keyframes trust-move-right {
-  from { transform: translateX(-50%); }
+  from { transform: translateX(var(--marquee-offset, -50%)); }
   to { transform: translateX(0); }
 }
 
 @keyframes trust-move-left {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(var(--marquee-offset, -50%)); }
 }
 
 .features-layout { margin-top: 34px; display: grid; grid-template-columns: 1fr .95fr; gap: 24px; align-items: start; }
@@ -3118,10 +3118,9 @@ html[dir="rtl"] .legal-page {
     radial-gradient(900px 500px at 100% 24%, var(--tone-wash-2, #e9f3ff) 0%, transparent 55%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
 }
+/* RTL tracks start at the right edge. translateX uses physical coordinates. */
 html[dir="rtl"] .trust-track,
-html[dir="rtl"] .review-track { animation-name: trust-move-left; }
-html[dir="rtl"] .trust-track.reverse,
-html[dir="rtl"] .review-track.reverse { animation-name: trust-move-right; }
+html[dir="rtl"] .review-track { --marquee-offset: 50%; }
 html[dir="rtl"] .cta-mosaic-stage {
   transform: translate3d(-50%, -50%, 0) rotate(calc(var(--cta-stage-rotation, -16deg) * -1));
 }

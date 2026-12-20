@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.2.1 — 2026-12-20
+
+- Keep the sticky header in place when the language picker opens. Restore
+  keyboard focus on close and let long mobile language menus scroll.
+- Keep partner and review rows in view on right-to-left pages.
+- Respect each activity poster's configured aspect ratio on the homepage.
+- Allow sites to override the footer social links with a partial while
+  preserving the default icons and links.
+
 ## v1.2.0 — 2026-12-20
 
 - Add scheduled pricing to plan comparisons and start and end dates to

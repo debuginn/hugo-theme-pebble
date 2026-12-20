@@ -378,7 +378,7 @@ Supported language route keys in the theme:
 
 ### `params.theme`
 
-Set `version` to the Pebble release your site uses, for example `"v1.2.0"`.
+Set `version` to the Pebble release your site uses, for example `"v1.2.1"`.
 The footer displays this value next to the theme name. When upgrading a
 submodule, update this field alongside the pinned commit.
 
