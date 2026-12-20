@@ -382,6 +382,8 @@ Supported language route keys in the theme:
 - `logo`: logo URL
 - `logoDark`: optional logo used when the theme is dark. When unset, `logo` is used in both modes.
 - `logoAlt`: logo alt text
+- `navLogos`: optional ordered list of square images for the navigation bar. The first image appears immediately. The remaining images load individually as the logo rotates. This list takes precedence over `logo` and `logoDark` in the navigation bar only. The footer and favicon keep their original images.
+- `navLogoIntervalMs`: time between changes in milliseconds, default 5000, minimum 1000. Rotation pauses when the tab is hidden, the link has focus, the pointer is over the link or the visitor prefers reduced motion. A single image remains static.
 - `downloadQr`: QR image shown in the footer
 - `version`: optional static asset version string appended to `/styles.css` and `/app.js`
 
@@ -457,7 +459,7 @@ Order is the headless page, then `data/llms`, then `params.llms`, then the disco
 
 ### `params.colors`
 
-Optional. When unset, the theme keeps its built-in colors and does not emit an override stylesheet. Body copy stays on the built-in text colors.
+Optional. When unset, the theme keeps its built-in colors and does not emit an override stylesheet. The default style keeps the built-in text colors.
 
 Each mode (`light`, `dark`) accepts:
 
@@ -476,6 +478,8 @@ primary = "#5bb5c4"
 secondary = "#7cc8d4"
 onPrimary = "#0a1220"
 ```
+
+Set `params.colors.style = "neutral"` for solid buttons and independently colored text and surfaces. Supply all eleven six-digit hex values for **each** mode. `primary` fills the main actions, `onPrimary` colors their text and `secondary` colors links and selected text. Use `background` for the page, `card` for panels, `text` and `sub` for body and supporting copy, `line` for dividers, `edge` for control outlines, `chip` for light accents and `active` for selection backgrounds.
 
 Meta tags are omitted when their content is empty. That includes description, keywords, and Open Graph / Twitter fields. Homepage `keywords` may be a string or a list. A list is joined with `, `; a comma-separated string is emitted as written. The tag is omitted when the value is empty.
 

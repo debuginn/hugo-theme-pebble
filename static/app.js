@@ -61,6 +61,14 @@ function isReducedMotion() {
   return window.matchMedia && window.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
 
+function onMediaChange(media, handler) {
+  if (typeof media.addEventListener === "function") {
+    media.addEventListener("change", handler);
+  } else if (typeof media.addListener === "function") {
+    media.addListener(handler);
+  }
+}
+
 function closeLangDropdown(dropdown) {
   dropdown.classList.remove("open");
   const trigger = dropdown.querySelector("button[aria-expanded]");
@@ -309,6 +317,60 @@ function ensureReviewTwoLines() {
       quote.style.maxWidth = `${Math.max(12, baseCh - 4)}ch`;
     }
   });
+}
+
+function bindNavLogos() {
+  const mark = document.querySelector("[data-nav-logos]");
+  if (!mark) return;
+  const urls = JSON.parse(mark.dataset.navLogos);
+  const interval = Math.max(1000, Number(mark.dataset.interval) || 5000);
+  const first = mark.firstElementChild;
+  const fallback = () => { first.src = mark.dataset.fallback; };
+  if (first.complete && !first.naturalWidth) fallback();
+  else first.addEventListener("error", fallback, { once: true });
+  if (urls.length < 2 || !window.matchMedia || !first.decode) return;
+
+  const link = mark.closest("a");
+  const reduced = window.matchMedia(REDUCED_MOTION_QUERY);
+  let index = 0;
+  let timer;
+  let generation = 0;
+
+  function schedule() {
+    clearTimeout(timer);
+    const request = ++generation;
+    if (urls.length < 2 || document.hidden || reduced.matches || link.matches(":hover, :focus")) return;
+    timer = setTimeout(async () => {
+      const next = (index + 1) % urls.length;
+      const image = new Image(40, 40);
+      image.alt = "";
+      image.src = urls[next];
+      try {
+        await image.decode();
+      } catch {
+        if (request !== generation) return;
+        // Skip a broken variant for this visit, keeping the last good frame.
+        urls.splice(next, 1);
+        if (next < index) index--;
+        schedule();
+        return;
+      }
+      if (request !== generation) return;
+      index = next;
+      const previous = mark.lastElementChild;
+      mark.append(image);
+      // Leave the old artwork underneath until the new one is fully opaque.
+      setTimeout(() => previous.remove(), 300);
+      schedule();
+    }, interval);
+  }
+
+  document.addEventListener("visibilitychange", schedule);
+  onMediaChange(reduced, schedule);
+  for (const event of ["mouseenter", "mouseleave", "focus", "blur"]) {
+    link.addEventListener(event, schedule);
+  }
+  schedule();
 }
 
 function bindHeroFan() {
@@ -756,6 +818,7 @@ function runImageChain() {
   bindLangDropdownGlobals();
   bindMobileMenu(menuBtn, mobileMenu);
   bindWechatPreview();
+  bindNavLogos();
   bindHeroFan();
   bindActivities();
   initCompareTabs();
@@ -774,11 +837,7 @@ function runImageChain() {
       applyTheme(e.matches ? "dark" : "light");
       updateThemeButton(themePref, themeBtn);
     };
-    if (typeof darkMedia.addEventListener === "function") {
-      darkMedia.addEventListener("change", onChange);
-    } else if (typeof darkMedia.addListener === "function") {
-      darkMedia.addListener(onChange);
-    }
+    onMediaChange(darkMedia, onChange);
   }
 
   if (themeBtn) {

@@ -96,6 +96,13 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
 .pill-left,
 .pill-right { min-width: 0; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; }
+.nav-logo { display: grid; flex: 0 0 40px; width: 40px; height: 40px; }
+.nav-logo img { grid-area: 1 / 1; display: block; object-fit: contain; }
+.nav-logo img + img { animation: nav-logo-in .25s ease-in-out; }
+@keyframes nav-logo-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-logo img + img { animation: none; }
+}
 .logo-mark { width: 40px; height: 40px; border-radius: 10px; flex: 0 0 auto; }
 :root .logo-mark-dark { display: none; }
 :root[data-theme="dark"] .logo-mark-light { display: none; }

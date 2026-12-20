@@ -1,0 +1,13 @@
+{{- /* Neutral surfaces are independent of the action and link colors. */ -}}
+{{- $properties := dict "primary" "accent" "secondary" "accent-2" "onprimary" "on-accent"
+    "background" "bg" "card" "card" "text" "text" "sub" "sub" "line" "line"
+    "edge" "quiet-edge" "chip" "tone-chip" "active" "tone-active" -}}
+{{- $decls := slice -}}
+{{- range $key, $name := $properties -}}
+  {{- $value := index $.palette $key | default "" -}}
+  {{- if not (findRE "^#[a-fA-F0-9]{6}$" $value) -}}
+    {{- errorf "colors.%s.%s must be a six-digit hex color for the neutral style" $.mode $key -}}
+  {{- end -}}
+  {{- $decls = $decls | append (printf "--%s:%s" $name $value) -}}
+{{- end -}}
+{{- return (delimit $decls ";") -}}

@@ -1,0 +1,102 @@
+/* Optional neutral surfaces. Both color schemes are provided by the site. */
+:root,
+:root[data-theme="dark"] {
+  --bg-2: var(--bg);
+  --link: var(--accent-2);
+  --accent-icon: var(--link);
+  --accent-ink: var(--link);
+  --accent-fill: var(--accent);
+  --accent-glow: var(--accent);
+  --tone-wash: transparent;
+  --tone-wash-2: transparent;
+  --tone-surface: var(--card);
+  --tone-mosaic: var(--card);
+  --tone-shadow: #101114;
+  --tone-ink: var(--text);
+  --tone-icon: var(--sub);
+  --tone-line: var(--line);
+  --tone-nav-border: var(--line);
+  --tone-line-strong: var(--quiet-edge);
+  --tone-hover: var(--tone-chip);
+  --qr-alt: var(--link);
+  --card-shadow: 0 6px 22px #181d300b;
+}
+:root[data-theme="dark"] { --card-shadow: none; }
+
+:root body,
+:root[data-theme="dark"] body,
+:root body.legal-page,
+:root[data-theme="dark"] body.legal-page { background: var(--bg); }
+
+:root .desktop-nav,
+:root[data-theme="dark"] .desktop-nav { color: var(--text); }
+:root .desktop-nav a:hover,
+:root[data-theme="dark"] .desktop-nav a:hover { color: var(--link); }
+
+:root :is(.top-pill, .mini-card, .feature-item, .detail-card, .review, .faq-grid article,
+  .legal-article, .list-card, .footer-card, .activity-detail-article, .activity-detail-poster-shell,
+  .activity-detail-toc, .activity-detail-intro) {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: var(--card-shadow);
+}
+:root[data-theme="dark"] :is(.top-pill, .mini-card, .feature-item, .detail-card, .review,
+  .faq-grid article, .legal-article, .list-card, .footer-card) { background: var(--card); }
+
+:root :is(.hero-desc, .section-desc, .eyebrow, .mini-card p, .feature-item p, .detail-card p,
+  .trust-subtitle, .pricing-disclaimer, .faq-grid p, .price-card p, .header-lang-trigger,
+  .activity-date, .activity-note, .activity-hint, .activity-subtitle) { color: var(--sub); }
+:root[data-theme="dark"] :is(.hero-desc, .section-desc, .mini-card p, .feature-item p,
+  .detail-card p, .trust-subtitle, .pricing-disclaimer, .faq-grid p, .price-card p, .legal-updated,
+  .activity-date, .activity-note, .activity-hint, .activity-subtitle, .list-intro, .list-card p,
+  .list-empty, .footer-tag, .footer-bottom, .social-link, .review figcaption, .qr-box p) { color: var(--sub); }
+
+:root :is(.btn-solid, .appstore-code-btn, .pc-btn.is-solid, .pc-tab.is-on, .lang-pill.active,
+  .activity-detail-btn-primary, .activity-cta-icon) {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  box-shadow: none;
+  animation: none;
+}
+:root :is(.pc-btn:not(.is-solid), .activity-cta, .activity-detail-btn-secondary) {
+  background: var(--card);
+  border-color: var(--quiet-edge);
+  color: var(--text);
+  box-shadow: none;
+}
+:root :is(.pc-btn:not(.is-solid), .activity-cta, .activity-detail-btn-secondary):hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+:root :is(.pc-badge, .price-card .badge),
+:root :is(.lang-modal-grid, .header-lang-menu, .footer-lang-menu) a.active,
+:root[data-theme="dark"] :is(.lang-modal-grid, .header-lang-menu, .footer-lang-menu) a.active {
+  color: var(--link);
+  background: var(--tone-active);
+}
+:root :is(.pc-strong, .pc-head.is-featured .pc-price, .pc-mcard.is-featured .pc-price, .footer-ai-tag),
+:root[data-theme="dark"] .pricing-compare-section .eyebrow,
+:root .pricing-compare-section .eyebrow { color: var(--link); }
+:root .pc-desktop,
+:root .pc-tabs,
+:root .pc-mcard,
+:root[data-theme="dark"] .pc-mcard,
+:root[data-theme="dark"] .pc-mcard.is-featured {
+  box-shadow: var(--card-shadow);
+  border-color: var(--line);
+}
+:root .pc-elev,
+:root[data-theme="dark"] .pc-elev {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--link) 46%, transparent), 0 12px 26px #0f173007;
+}
+:root .pc-no,
+:root[data-theme="dark"] .pc-no { background: var(--sub); }
+
+.activity-detail-main {
+  --activity-detail-action: var(--accent-fill);
+  --activity-detail-soft: var(--tone-chip);
+  --activity-on-action: var(--on-accent);
+  --activity-link: var(--link);
+}
+:root .nf-code { background: none; color: var(--link); }
+:root .nf-zero { border-color: var(--link); box-shadow: none; }

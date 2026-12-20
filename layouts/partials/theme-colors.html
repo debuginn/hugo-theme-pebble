@@ -1,8 +1,9 @@
 {{- $colors := site.Params.colors | default dict -}}
 {{- $light := index $colors "light" | default dict -}}
 {{- $dark := index $colors "dark" | default dict -}}
-{{- $lightCSS := partial "theme-color-decls.html" (dict "palette" $light "mode" "light") -}}
-{{- $darkCSS := partial "theme-color-decls.html" (dict "palette" $dark "mode" "dark") -}}
+{{- $decls := cond (eq $colors.style "neutral") "neutral-color-decls.html" "theme-color-decls.html" -}}
+{{- $lightCSS := partial $decls (dict "palette" $light "mode" "light") -}}
+{{- $darkCSS := partial $decls (dict "palette" $dark "mode" "dark") -}}
 {{- $css := "" -}}
 {{- if $lightCSS -}}
   {{- $css = printf ":root{%s}" $lightCSS -}}

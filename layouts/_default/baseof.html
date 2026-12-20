@@ -283,7 +283,12 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="{{ $stylesURL }}" />{{ with partial "theme-colors.html" . }}
+    <link rel="stylesheet" href="{{ $stylesURL }}" />
+    {{- if eq (site.Params.colors | default dict).style "neutral" }}
+    {{- $neutral := resources.Get "css/neutral.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $neutral.RelPermalink }}" integrity="{{ $neutral.Data.Integrity }}" />
+    {{- end }}
+    {{- with partial "theme-colors.html" . }}
     <style>{{ . | safeCSS }}</style>{{ end }}
     {{- with site.Params.seo.appleAppID }}
     <meta name="apple-itunes-app" content="app-id={{ . }}" />
@@ -361,7 +366,12 @@
         <nav class="top-pill">
           <div class="pill-left">
             <a class="logo" href="{{ "/" | relLangURL }}">
-              {{- if $logoDark }}
+              {{- $navLogos := site.Params.assets.navLogos | default slice | uniq -}}
+              {{- if $navLogos }}
+              <span class="nav-logo" role="img" aria-label="{{ $logoAlt }}" data-nav-logos="{{ $navLogos | jsonify }}" data-fallback="{{ $logo }}" data-interval="{{ site.Params.assets.navLogoIntervalMs | default 5000 }}">
+                <img src="{{ index $navLogos 0 }}" alt="" width="40" height="40" decoding="async" fetchpriority="high" />
+              </span>
+              {{- else if $logoDark }}
               <img class="logo-mark logo-mark-light" src="{{ $logo }}" alt="{{ $logoAlt }}" width="40" height="40" decoding="async" fetchpriority="high" />
               <img class="logo-mark logo-mark-dark" src="{{ $logoDark }}" alt="" width="40" height="40" decoding="async" fetchpriority="high" aria-hidden="true" />
               {{- else }}

@@ -49,7 +49,7 @@ html[dir="rtl"] .activity-detail-poster-side .activity-detail-toc ul ul {
 }
 .activity-detail-poster-side .activity-detail-toc a:hover,
 .activity-detail-poster-side .activity-detail-toc a:focus-visible {
-  color: var(--accent);
+  color: var(--activity-link, var(--accent));
   background: var(--activity-detail-soft);
 }
 .activity-detail-poster-side .activity-detail-toc a:focus-visible {
@@ -62,7 +62,7 @@ html[dir="rtl"] .activity-detail-poster-side .activity-detail-toc ul ul {
   border-top: 1px solid var(--line);
 }
 .activity-detail-article .activity-detail-redemption a {
-  color: #fff;
+  color: var(--activity-on-action, #fff);
   text-decoration: none;
 }
 .activity-detail-redemption svg { flex-shrink: 0; }
