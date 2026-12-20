@@ -90,7 +90,10 @@ function bindLangDropdownGlobals() {
     closeLangDropdowns();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLangDropdowns();
+    if (e.key !== "Escape") return;
+    const dropdown = document.activeElement?.closest(".header-lang-dropdown.open, .footer-lang-dropdown.open");
+    closeLangDropdowns();
+    dropdown?.querySelector("button[aria-expanded]")?.focus({ preventScroll: true });
   });
 }
 
@@ -125,34 +128,37 @@ function updateHeaderLangDropdown(activeLang) {
   });
 }
 
-function desktopLangModal() {
-  return window.matchMedia && window.matchMedia("(min-width: 961px)").matches;
-}
+const desktopLangModal = window.matchMedia?.("(min-width: 961px)");
 
 function closeLangModal() {
   const modal = document.querySelector(".lang-modal");
   if (!modal || modal.hidden) return;
+  if (modal.open) modal.close();
   modal.hidden = true;
-  document.body.classList.remove("lang-modal-open");
+  document.documentElement.classList.remove("lang-modal-open");
   const trigger = modal._returnFocus;
-  if (trigger) trigger.focus();
+  trigger?.setAttribute("aria-expanded", "false");
+  trigger?.focus({ preventScroll: true });
 }
 
 function openLangModal(trigger) {
   const modal = document.querySelector(".lang-modal");
-  if (!modal) return;
+  if (!modal || !modal.hidden) return;
   closeLangDropdowns();
   modal.hidden = false;
   modal._returnFocus = trigger;
-  document.body.classList.add("lang-modal-open");
+  trigger.setAttribute("aria-expanded", "true");
+  document.documentElement.classList.add("lang-modal-open");
+  modal.showModal?.();
   const closeBtn = modal.querySelector(".lang-modal-close");
-  if (closeBtn) closeBtn.focus();
+  closeBtn?.focus({ preventScroll: true });
 }
 
 function bindLangModal() {
   const modal = document.querySelector(".lang-modal");
   if (!modal || modal.dataset.bound === "true") return;
   modal.dataset.bound = "true";
+  if (desktopLangModal) onMediaChange(desktopLangModal, closeLangModal);
   modal.querySelectorAll("[data-lang-modal-close]").forEach((node) => {
     node.addEventListener("click", closeLangModal);
   });
@@ -162,9 +168,15 @@ function bindLangModal() {
       if (supportedLangs().includes(next)) safeStorageSet(USER_LANG_KEY, next);
     });
   });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLangModal();
-  });
+  if (modal.showModal) {
+    modal.addEventListener("close", () => {
+      if (!modal.open) closeLangModal();
+    });
+  } else {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLangModal();
+    });
+  }
 }
 
 function bindDropdown(dropdownSelector, triggerSelector, optionSelector, attrName) {
@@ -173,13 +185,20 @@ function bindDropdown(dropdownSelector, triggerSelector, optionSelector, attrNam
     const options = dropdown.querySelectorAll(optionSelector);
     if (!trigger || !options.length) return;
 
+    const updatePopup = () => {
+      trigger.setAttribute("aria-haspopup", desktopLangModal?.matches ? "dialog" : "listbox");
+      closeLangDropdown(dropdown);
+    };
+    updatePopup();
+    if (desktopLangModal) onMediaChange(desktopLangModal, updatePopup);
+
     const close = () => {
       closeLangDropdown(dropdown);
     };
 
     trigger.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (desktopLangModal()) {
+      if (desktopLangModal?.matches) {
         e.preventDefault();
         openLangModal(trigger);
         return;

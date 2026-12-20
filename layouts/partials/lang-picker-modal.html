@@ -7,9 +7,9 @@
 {{- $closeLabels := dict
   "zh" "关闭" "zh-hant" "關閉" "en" "Close" "ja" "閉じる" "ko" "닫기" "th" "ปิด" "vi" "Đóng" "ms" "Tutup" "id" "Tutup" "hi" "बंद करें" "tr" "Kapat" "de" "Schließen" "fr" "Fermer" "it" "Chiudi" "es" "Cerrar" "nl" "Sluiten" "pt-br" "Fechar" "pt-pt" "Fechar" "ar" "إغلاق" "pl" "Zamknij" "sv" "Stäng" "da" "Luk" "nb" "Lukk" "fi" "Sulje" "cs" "Zavřít" "ro" "Închide" "ru" "Закрыть" "uk" "Закрити" "hu" "Bezárás" "el" "Κλείσιμο" "he" "סגירה"
 -}}
-<div class="lang-modal" hidden>
+<dialog class="lang-modal" aria-labelledby="lang-modal-title" hidden>
   <div class="lang-modal-backdrop" data-lang-modal-close></div>
-  <div class="lang-modal-panel" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
+  <div class="lang-modal-panel">
     <div class="lang-modal-head">
       <div class="lang-modal-title">
         <span class="lang-modal-title-icon" aria-hidden="true">{{ partial "icon.html" (dict "name" "globe" "class" "lang-modal-globe") }}</span>
@@ -25,4 +25,4 @@
       {{- end }}
     </div>
   </div>
-</div>
+</dialog>
