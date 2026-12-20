@@ -2441,6 +2441,22 @@ body[data-lang="zh-Hant"] .social-set-hant {
 
 
 /* Activities carousel */
+#activities[hidden],
+#activities [hidden],
+[data-activity-nav][hidden],
+.activity-detail-main [hidden],
+[data-activity-entry][hidden],
+[data-activity-empty][hidden] { display: none !important; }
+.activity-status {
+  margin: 0 0 20px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--activity-detail-soft);
+  border: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
 .activities-section {
   padding-top: 96px;
 }

@@ -12,10 +12,15 @@
       </div>
       {{- end }}
       {{- $pages := .Pages.ByWeight.ByTitle -}}
+      {{- $schedule := partialCached "activity-schedule.html" site site.Language.Lang -}}
+      {{- $visible := 0 -}}
       {{- if gt (len $pages) 0 }}
       <div class="list-grid">
         {{- range $pages }}
-        <article class="list-card">
+        {{- if in $schedule.ended .RelPermalink }}{{ continue }}{{ end -}}
+        {{- $pending := in $schedule.upcoming .RelPermalink -}}
+        {{- if not $pending }}{{ $visible = add $visible 1 }}{{ end -}}
+        <article class="list-card"{{ if index $schedule.windows .RelPermalink }} data-activity-entry="{{ .RelPermalink }}"{{ end }}{{ if $pending }} hidden{{ end }}>
           <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
           {{- with .Params.description }}
           <p>{{ . }}</p>
@@ -27,7 +32,10 @@
         </article>
         {{- end }}
       </div>
-      {{- else }}
+      {{- end }}
+      {{- if eq .Type "activities" }}
+      <p class="list-empty" data-activity-empty{{ if $visible }} hidden{{ end }}>{{ T "activityEmpty" }}</p>
+      {{- else if not $visible }}
       <p class="list-empty">No entries yet.</p>
       {{- end }}
     </div>

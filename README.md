@@ -541,6 +541,10 @@ hideOverview = true
 tocBelowPoster = true
 channelButtons = true
 
+[schedule]
+starts_at = "2027-01-01T00:00:00+08:00"
+ends_at = "2027-02-01T00:00:00+08:00"
+
 [redemption]
 label = "Contact us"
 subject = "Activity enquiry"
@@ -555,6 +559,19 @@ subject = "Activity enquiry"
   Its subject defaults to the page title. No button is rendered without an email.
 - `posterHint`, `summary` and `note`: optional panels or captions; omit these
   fields when the page should only show the poster and Markdown body.
+
+An optional `[schedule]` uses quoted RFC 3339 timestamps with explicit offsets.
+The start is inclusive and the end exclusive. Either boundary can be omitted.
+Omit the table for an ongoing activity. Set the homepage item's `detailUrl`
+to the activity's exact relative permalink, including the language prefix
+and trailing slash. Its `date` is a display label.
+
+Hugo omits ended items from the carousel and directory, keeping the original
+page and aliases with an archive notice and no redemption button. In the
+browser the device clock updates scheduled entries and actions without a
+reload. With JavaScript disabled, the build time determines visibility.
+Scheduled content can be read in the HTML before it opens. Check eligibility
+when processing submissions.
 
 Markdown supports heading levels, emphasis, nested lists, task lists, quotes,
 tables, code blocks, images, definition lists and footnotes through Hugo's

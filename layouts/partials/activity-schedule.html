@@ -1,0 +1,53 @@
+{{- /* Activity pages own their time windows. Keep their permalinks available
+       after the end, but leave expired links out of generated listings. */ -}}
+{{- $now := now.UnixMilli -}}
+{{- $ended := slice -}}
+{{- $upcoming := slice -}}
+{{- $windows := dict -}}
+{{- range where .RegularPages "Type" "activities" -}}
+  {{- if not (isset .Params "schedule") }}{{ continue }}{{ end -}}
+  {{- $url := .RelPermalink -}}
+  {{- $schedule := .Params.schedule -}}
+  {{- if not (and (reflect.IsMap $schedule) $schedule) -}}
+    {{- errorf "%s: schedule must have starts_at or ends_at" $url -}}
+    {{- continue -}}
+  {{- end -}}
+  {{- $window := dict -}}
+  {{- range $key, $value := $schedule -}}
+    {{- if not (in (slice "starts_at" "ends_at") $key) -}}
+      {{- errorf "%s: unknown schedule field %q" $url $key -}}
+    {{- else if not (findRE `^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$` (string $value)) -}}
+      {{- errorf "%s: schedule.%s needs an RFC3339 timestamp with an explicit timezone" $url $key -}}
+    {{- else -}}
+      {{- $window = merge $window (dict $key (time.AsTime $value).UnixMilli) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and (isset $window "starts_at") (isset $window "ends_at") (le $window.ends_at $window.starts_at) -}}
+    {{- errorf "%s: schedule.ends_at must be later than starts_at" $url -}}
+  {{- end -}}
+  {{- if and (isset $window "ends_at") (ge $now $window.ends_at) -}}
+    {{- $ended = $ended | append $url -}}
+  {{- else -}}
+    {{- if and (isset $window "starts_at") (lt $now $window.starts_at) -}}
+      {{- $upcoming = $upcoming | append $url -}}
+    {{- end -}}
+    {{- $windows = merge $windows (dict $url $window) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $home := partial "home-data.html" (dict "page" .Home "defaultLang" (.Params.i18n.defaultLang | default "en")) -}}
+{{- $items := slice -}}
+{{- $links := slice -}}
+{{- $active := 0 -}}
+{{- with $home.activities -}}
+  {{- if not .disabled -}}
+    {{- range .items -}}
+      {{- $url := .detailUrl | default .href | default "#" -}}
+      {{- if in $ended $url }}{{ continue }}{{ end -}}
+      {{- $links = $links | append $url -}}
+      {{- $items = $items | append . -}}
+      {{- if not (in $upcoming $url) }}{{ $active = add $active 1 }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "ended" $ended "upcoming" $upcoming "windows" $windows "items" $items "links" $links "active" $active) -}}

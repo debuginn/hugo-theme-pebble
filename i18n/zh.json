@@ -1,4 +1,8 @@
 {
+  "activityEnded": { "other": "活动已结束" },
+  "activityArchive": { "other": "本次活动已结束，页面保留原活动说明供查阅。" },
+  "activityUpcoming": { "other": "活动尚未开始" },
+  "activityEmpty": { "other": "暂无进行中的活动。" },
   "nfEyebrow": {
     "other": "Page not found"
   },

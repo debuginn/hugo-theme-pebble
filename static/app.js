@@ -450,20 +450,32 @@ function bindHeroFan() {
 }
 
 
-function bindActivitiesCarousel() {
+function bindActivities() {
+  const config = document.getElementById("activity-schedule");
+  const { windows, links } = config ? JSON.parse(config.textContent) : { windows: {}, links: [] };
+  const carousels = [];
+  const state = (url, now) => {
+    const period = windows[url];
+    if (now >= period?.ends_at) return "ended";
+    if (now < period?.starts_at) return "upcoming";
+    return "active";
+  };
+
   document.querySelectorAll("[data-activities-carousel]").forEach((root) => {
-    const slides = Array.from(root.querySelectorAll("[data-activity-slide]"));
-    const dots = Array.from(root.querySelectorAll("[data-activity-dot]"));
+    const allSlides = Array.from(root.querySelectorAll("[data-activity-slide]"));
+    const allDots = Array.from(root.querySelectorAll("[data-activity-dot]"));
+    const controls = root.querySelector(".activities-ui");
     const prev = root.querySelector("[data-activity-prev]");
     const next = root.querySelector("[data-activity-next]");
     const progress = root.querySelector("[data-activity-progress]");
-    if (!slides.length) return;
+    if (!allSlides.length) return;
 
     const interval = Number.parseInt(root.getAttribute("data-activity-interval") || "4500", 10);
-    const canAutoPlay = slides.length > 1 && !isReducedMotion() && Number.isFinite(interval) && interval > 0;
-    let index = Math.max(0, slides.findIndex((slide) => slide.classList.contains("is-active")));
+    let slides = [];
+    let dots = [];
+    let canAutoPlay = false;
+    let index = 0;
     let timer = null;
-    if (index < 0) index = 0;
 
     const stop = () => {
       root.classList.add("is-paused");
@@ -486,6 +498,7 @@ function bindActivitiesCarousel() {
     };
 
     const activate = (nextIndex, fromAuto = false) => {
+      if (!slides.length) return;
       index = (nextIndex + slides.length) % slides.length;
       const activeSlide = slides[index];
       const accent = activeSlide ? activeSlide.style.getPropertyValue("--activity-accent") : "";
@@ -500,6 +513,7 @@ function bindActivitiesCarousel() {
         slide.classList.toggle("is-third", state === "third");
         slide.classList.toggle("is-hidden", state === "hidden");
         slide.setAttribute("aria-hidden", on ? "false" : "true");
+        slide.inert = !on;
       });
       dots.forEach((dot, i) => {
         const on = i === index;
@@ -516,8 +530,8 @@ function bindActivitiesCarousel() {
       if (fromAuto || !root.classList.contains("is-paused")) schedule();
     };
 
-    dots.forEach((dot, i) => {
-      dot.addEventListener("click", () => activate(i));
+    allDots.forEach((dot) => {
+      dot.addEventListener("click", () => activate(dots.indexOf(dot)));
     });
     if (prev) prev.addEventListener("click", () => activate(index - 1));
     if (next) next.addEventListener("click", () => activate(index + 1));
@@ -535,8 +549,84 @@ function bindActivitiesCarousel() {
       }
     });
 
-    activate(index, true);
+    carousels.push((now) => {
+      const previous = slides[index];
+      clearTimeout(timer);
+      slides = allSlides.filter((slide, i) => {
+        const visible = state(links[i], now) === "active";
+        slide.hidden = !visible;
+        const dot = allDots[i];
+        if (dot) dot.hidden = !visible;
+        if (!visible) {
+          dot?.classList.remove("is-active");
+          dot?.setAttribute("aria-pressed", "false");
+          slide.dataset.activityState = "hidden";
+          slide.classList.remove("is-active", "is-next", "is-third");
+          slide.inert = true;
+          slide.setAttribute("aria-hidden", "true");
+        }
+        return visible;
+      });
+      dots = allDots.filter((dot) => !dot.hidden);
+      dots.forEach((dot, i) => dot.setAttribute("aria-label", "显示活动 " + (i + 1)));
+      if (controls) controls.hidden = slides.length < 2;
+      root.closest(".activities-section").hidden = !slides.length;
+      canAutoPlay = slides.length > 1 && !isReducedMotion() && Number.isFinite(interval) && interval > 0;
+      activate(Math.max(0, slides.indexOf(previous)), true);
+    });
   });
+
+  const detail = document.querySelector("[data-activity-detail]");
+  const entries = document.querySelectorAll("[data-activity-entry]");
+  const boundaries = Object.values(windows).flatMap((period) => Object.values(period));
+  let boundaryTimer;
+  function refresh() {
+    const now = Date.now();
+    carousels.forEach((update) => update(now));
+    if (!config) return;
+    const hasActivity = links.some((url) => state(url, now) === "active");
+    document.querySelectorAll("[data-activity-nav]").forEach((link) => {
+      link.hidden = !hasActivity;
+    });
+    const back = document.querySelector("[data-activity-home]");
+    if (back) back.href = hasActivity ? back.dataset.activityHome : back.dataset.activityArchive;
+    entries.forEach((entry) => {
+      entry.hidden = state(entry.dataset.activityEntry, now) !== "active";
+    });
+    const empty = document.querySelector("[data-activity-empty]");
+    if (empty) empty.hidden = !!document.querySelector(".list-card:not([hidden])");
+    if (detail) {
+      const status = state(detail.dataset.activityDetail, now);
+      const notice = detail.querySelector(".activity-status");
+      notice.hidden = status === "active";
+      notice.textContent = notice.dataset[status] || "";
+      detail.querySelectorAll(".activity-detail-redemption, .activity-detail-actions").forEach((actions) => {
+        actions.hidden = status !== "active";
+      });
+    }
+
+    clearTimeout(boundaryTimer);
+    const next = Math.min(...boundaries.filter((time) => time > now));
+    if (Number.isFinite(next)) {
+      boundaryTimer = setTimeout(refresh, Math.min(next - now, 2147483647));
+    }
+  }
+
+  refresh();
+  if (!config) return;
+  window.addEventListener("pageshow", refresh);
+  window.addEventListener("focus", refresh);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refresh();
+  });
+  // A suspended tab can resume with its deadline timer still queued.
+  if (detail) detail.addEventListener("click", (event) => {
+    if (event.target.closest(".activity-detail-redemption, .activity-detail-actions") &&
+        state(detail.dataset.activityDetail, Date.now()) !== "active") {
+      event.preventDefault();
+      refresh();
+    }
+  }, true);
 }
 
 function detectTheme() {
@@ -667,7 +757,7 @@ function runImageChain() {
   bindMobileMenu(menuBtn, mobileMenu);
   bindWechatPreview();
   bindHeroFan();
-  bindActivitiesCarousel();
+  bindActivities();
   initCompareTabs();
   initCompareElev();
   runImageChain();

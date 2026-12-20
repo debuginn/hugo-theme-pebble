@@ -188,9 +188,10 @@
   </section>
   {{- end }}{{- end }}
   {{- with $home.activities }}{{- if not .disabled }}
-  {{- $items := .items | default slice -}}
+  {{- $schedule := partialCached "activity-schedule.html" site site.Language.Lang -}}
+  {{- $items := $schedule.items -}}
   {{- if gt (len $items) 0 }}
-  <section id="activities" class="section activities-section" data-img-chain="4">
+  <section id="activities" class="section activities-section" data-img-chain="4"{{ if not $schedule.active }} hidden{{ end }}>
     <div class="container">
       <div class="activities-head">
         {{- with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{- end }}
@@ -199,19 +200,23 @@
       </div>
       <div class="activities-carousel" data-activities-carousel>
         <div class="activities-shell">
+          {{- $visible := 0 -}}
           {{- range $index, $item := $items }}
           {{- $poster := $item.poster | default $item.image -}}
           {{- $posterAlt := $item.posterAlt | default $item.title | default "Activity poster" -}}
           {{- $posterWidth := $item.posterWidth | default 1086 -}}
           {{- $posterHeight := $item.posterHeight | default 1448 -}}
-          {{- $href := $item.detailUrl | default $item.href | default "#" -}}
+          {{- $href := index $schedule.links $index -}}
+          {{- $pending := in $schedule.upcoming $href -}}
+          {{- $selected := and (not $pending) (eq $visible 0) -}}
+          {{- if not $pending }}{{ $visible = add $visible 1 }}{{ end -}}
           {{- $accent := $item.accent | default "var(--accent)" -}}
-          <article class="activity-slide{{ if eq $index 0 }} is-active{{ end }}" data-activity-slide="{{ $index }}" style="--activity-accent: {{ $accent }};"{{ if ne $index 0 }} aria-hidden="true"{{ end }}>
+          <article class="activity-slide{{ if $selected }} is-active{{ end }}" data-activity-slide="{{ $index }}" style="--activity-accent: {{ $accent }};"{{ if not $selected }} aria-hidden="true" inert{{ end }}{{ if $pending }} hidden{{ end }}>
             <div class="activity-poster-stage">
               <div class="activity-poster-glow" aria-hidden="true"></div>
               <figure class="activity-poster-card">
                 {{- if $poster }}
-                <img src="{{ $poster }}" alt="{{ $posterAlt }}" width="{{ $posterWidth }}" height="{{ $posterHeight }}" decoding="async" loading="eager" />
+                <img src="{{ $poster }}" alt="{{ $posterAlt }}" width="{{ $posterWidth }}" height="{{ $posterHeight }}" decoding="async" loading="{{ if $pending }}lazy{{ else }}eager{{ end }}" />
                 {{- else }}
                 <div class="activity-poster-fallback" aria-hidden="true">
                   <span>iAssets Event</span>
@@ -236,11 +241,14 @@
           </article>
           {{- end }}
           {{- if gt (len $items) 1 }}
-          <div class="activities-ui" aria-label="活动轮播控制">
+          <div class="activities-ui" aria-label="活动轮播控制"{{ if lt $schedule.active 2 }} hidden{{ end }}>
             <div class="activity-progress" aria-hidden="true"><span data-activity-progress></span></div>
             <div class="activity-dots">
-              {{- range $index, $item := $items }}
-              <button class="activity-dot{{ if eq $index 0 }} is-active{{ end }}" type="button" data-activity-dot="{{ $index }}" aria-label="{{ printf "显示活动 %d" (add $index 1) }}"></button>
+              {{- $visible = 0 -}}
+              {{- range $index, $url := $schedule.links }}
+              {{- $pending := in $schedule.upcoming $url -}}
+              {{- if not $pending }}{{ $visible = add $visible 1 }}{{ end -}}
+              <button class="activity-dot{{ if and (not $pending) (eq $visible 1) }} is-active{{ end }}" type="button" data-activity-dot="{{ $index }}" aria-label="{{ printf "显示活动 %d" $visible }}"{{ if $pending }} hidden{{ end }}></button>
               {{- end }}
             </div>
             <div class="activity-arrows">

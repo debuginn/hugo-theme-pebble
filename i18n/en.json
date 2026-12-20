@@ -1,4 +1,8 @@
 {
+  "activityEnded": { "other": "This activity has ended" },
+  "activityArchive": { "other": "This activity has ended. The original details are available for reference." },
+  "activityUpcoming": { "other": "This activity hasn't started yet" },
+  "activityEmpty": { "other": "No activities are currently available." },
   "nfEyebrow": {
     "other": "Page not found"
   },

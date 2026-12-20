@@ -1,4 +1,5 @@
 {{- $defaultLang := site.Params.i18n.defaultLang | default "en" -}}
+{{- $activities := partialCached "activity-schedule.html" site site.Language.Lang -}}
 {{- $langMeta := partial "lang-meta.html" (dict "lang" .Site.Language "defaultLang" $defaultLang) -}}
 {{- $runtimeConfig := partial "runtime-config.html" (dict "defaultLang" $defaultLang) -}}
 {{- $pageTranslations := dict $langMeta.appLang .RelPermalink -}}
@@ -36,6 +37,11 @@
     {{- end -}}
     {{- $pageSocialTitle := .Params.socialTitle | default $pageTitle | default $defaultSocialTitle -}}
     {{- $metaDescription := .Params.description | default (printf "%s %s" $brandName .Title) -}}
+    {{- if in $activities.ended .RelPermalink -}}
+      {{- $documentTitle = printf "%s · %s" (T "activityEnded") $documentTitle -}}
+      {{- $pageSocialTitle = printf "%s · %s" (T "activityEnded") $pageSocialTitle -}}
+      {{- $metaDescription = T "activityArchive" -}}
+    {{- end -}}
     {{- $metaDescriptionTrim := $metaDescription | strings.TrimSpace -}}
     {{- $keywordsContent := "" -}}
     {{- with .Params.keywords -}}
@@ -365,9 +371,10 @@
             </a>
             <div class="desktop-nav">
               {{- range site.Menus.main }}
+              {{- if and (eq .URL "#activities") (not $activities.items) }}{{ continue }}{{ end -}}
               {{- $target := .URL -}}
               {{- if hasPrefix $target "#" }}{{ $target = printf "%s%s" ("/" | relLangURL) $target }}{{ end -}}
-              <a href="{{ $target }}" data-i18n="{{ .Identifier }}"{{ if hasPrefix $target "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ T .Identifier }}</a>
+              <a href="{{ $target }}" data-i18n="{{ .Identifier }}"{{ if eq .URL "#activities" }} data-activity-nav{{ if not $activities.active }} hidden{{ end }}{{ end }}{{ if hasPrefix $target "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ T .Identifier }}</a>
               {{- end }}
             </div>
           </div>
@@ -406,9 +413,10 @@
         </nav>
         <nav id="mobile-menu" class="mobile-menu" aria-hidden="true">
           {{- range site.Menus.main }}
+          {{- if and (eq .URL "#activities") (not $activities.items) }}{{ continue }}{{ end -}}
           {{- $target := .URL -}}
           {{- if hasPrefix $target "#" }}{{ $target = printf "%s%s" ("/" | relLangURL) $target }}{{ end -}}
-          <a href="{{ $target }}" data-i18n="{{ .Identifier }}"{{ if hasPrefix $target "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ T .Identifier }}</a>
+          <a href="{{ $target }}" data-i18n="{{ .Identifier }}"{{ if eq .URL "#activities" }} data-activity-nav{{ if not $activities.active }} hidden{{ end }}{{ end }}{{ if hasPrefix $target "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ T .Identifier }}</a>
           {{- end }}
           <a href="{{ "/" | relLangURL }}#download" data-i18n="navDownload">{{ T "navDownload" }}</a>
         </nav>
@@ -438,13 +446,14 @@
               </section>
               <nav class="footer-inline-links" aria-label="Footer links">
                 {{- range site.Menus.footer }}
+                {{- if and (eq .URL "#activities") (not $activities.items) }}{{ continue }}{{ end -}}
                 {{- $target := .URL -}}
                 {{- if hasPrefix $target "#" -}}
                   {{- $target = printf "%s%s" ("/" | relLangURL) $target -}}
                 {{- else if hasPrefix $target "/" -}}
                   {{- $target = printf "%s%s" ("/" | relLangURL) (strings.TrimPrefix "/" $target) -}}
                 {{- end -}}
-                <a href="{{ $target }}" data-i18n="{{ .Identifier }}">{{ T .Identifier }}</a>
+                <a href="{{ $target }}" data-i18n="{{ .Identifier }}"{{ if eq .URL "#activities" }} data-activity-nav{{ if not $activities.active }} hidden{{ end }}{{ end }}>{{ T .Identifier }}</a>
                 {{- end }}
               </nav>
             </section>
@@ -543,6 +552,9 @@
 
     {{ partial "lang-picker-modal.html" (dict "pageTranslations" $pageTranslations "defaultLang" $defaultLang) }}
 
+    {{- with $activities.windows }}
+    <script id="activity-schedule" type="application/json">{{ dict "windows" . "links" $activities.links | jsonify | safeJS }}</script>
+    {{- end }}
     <script type="module" src="{{ $appURL }}"></script>
   </body>
 </html>
