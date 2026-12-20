@@ -92,6 +92,73 @@
 :root .pc-no,
 :root[data-theme="dark"] .pc-no { background: var(--sub); }
 
+/* Partner badges use the same inset around each round mark as the pill ends. */
+.trust-strip .trust-subtitle { text-wrap: balance; }
+.trust-marquee {
+  --partner-mark: 44px;
+  --partner-inset: 8px;
+  border-radius: 0;
+}
+:root .trust-card,
+:root[data-theme="dark"] .trust-card {
+  height: auto;
+  padding: var(--partner-inset);
+  padding-inline-end: 22px;
+  gap: 12px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: normal;
+  box-shadow: 0 2px 6px rgb(16 17 20 / 4%);
+}
+.trust-card .trust-logo {
+  width: var(--partner-mark);
+  height: var(--partner-mark);
+  padding: 2px;
+  border-radius: 50%;
+  background: white;
+  object-fit: contain;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--line) 65%, transparent);
+}
+/* Transparent marks have no full-bleed app tile. Keep their tips inside the rim. */
+.trust-card .trust-logo:is(.logo-mark-light, .logo-mark-dark) {
+  padding: 4px;
+  overflow-clip-margin: border-box;
+  background: var(--card);
+}
+@media (max-width: 960px) {
+  .trust-marquee { --partner-mark: 36px; --partner-inset: 7px; gap: 10px; }
+  :root .trust-card,
+  :root[data-theme="dark"] .trust-card {
+    padding-inline-end: 16px;
+    gap: 9px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 640px) {
+  .trust-strip .trust-title { font-size: clamp(24px, 6.6vw, 34px); text-wrap: balance; }
+  .trust-strip .trust-subtitle { font-size: 16px; margin-block: 12px 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trust-marquee {
+    --fade: min(5vw, 80px);
+    mask-image: linear-gradient(to right, transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trust-marquee { grid-template-columns: minmax(0, 1fr); }
+  .trust-track {
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 6px 18px;
+    overflow-x: auto;
+    will-change: auto;
+  }
+  .trust-card { flex: none; }
+}
+
 .activity-detail-main {
   --activity-detail-action: var(--accent-fill);
   --activity-detail-soft: var(--tone-chip);
