@@ -1535,24 +1535,20 @@ body[data-lang="zh-Hant"] .social-set-hant {
 .footer-meta {
   display: grid;
   justify-items: end;
-  gap: 4px;
+  gap: 8px;
 }
 .footer-meta p {
   margin: 0;
 }
-.footer-copyline,
 .footer-pills {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
 }
-.footer-pills { gap: 8px; }
 .footer-pill {
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border: 1px solid var(--line);
   border-radius: 999px;
   align-items: center;
   gap: 6px;
@@ -1566,10 +1562,25 @@ body[data-lang="zh-Hant"] .social-set-hant {
   transition: color .18s, border-color .18s, background .18s;
   display: inline-flex;
 }
-.footer-pill:hover {
+.footer-ai-tag {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.footer-ai-tag:hover {
   color: var(--accent-2);
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.footer-icp {
+  color: var(--sub);
+  background: color-mix(in srgb, var(--sub) 8%, transparent);
+  font-weight: 500;
+}
+.footer-icp:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--sub) 14%, transparent);
+  border-color: var(--quiet-edge, var(--sub));
 }
 .footer-pill:focus-visible {
   outline: 2px solid var(--accent);
@@ -2050,17 +2061,8 @@ body[data-lang="zh-Hant"] .social-set-hant {
   .lang-links {
     margin-bottom: 2px;
   }
-  .footer-meta {
-    justify-items: start;
-    gap: 8px;
-  }
+  .footer-meta { justify-items: start; }
   .footer-pills { justify-content: flex-start; }
-  .footer-copyline {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 8px;
-  }
   .footer-credit {
     text-align: left;
     max-width: none;
@@ -3111,7 +3113,6 @@ html[dir="rtl"] .hero-stage.is-ready .hero-stack-card[data-pos="4"] {
 @media (max-width: 960px) {
   html[dir="rtl"] .footer-credit { text-align: right; }
   html[dir="rtl"] .footer-lang-menu { left: auto; right: 0; }
-  html[dir="rtl"] .footer-copyline { align-items: flex-end; }
 }
 
 @media (max-width: 640px) {
