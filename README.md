@@ -409,6 +409,9 @@ Optional social/contact links for the footer and profile area. Unset values are 
 - `weibo`
 - `zhihu`
 
+For custom groupings or scan dialogs, override `layouts/partials/footer-social.html`
+in your site. The partial receives the current page and occupies the `social` grid area.
+
 Use `params.social.icons` to override footer icon URLs without changing the links.
 Supported keys are `wechat`, `x`, `telegram`, `xiaohongshu`, `weibo`, and `zhihu`.
 Local paths such as `/assets/social/wechat.svg` are supported; omitted keys retain
