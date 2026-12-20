@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="1840" viewBox="0 0 896 1840">
+  <!-- The transparent gutter keeps the rotated outline away from the texture edge. -->
+  <defs>
+    <linearGradient id="rail" x2="1" y2=".18">
+      <stop stop-color="#555961"/>
+      <stop offset=".07" stop-color="#d5d6d8"/>
+      <stop offset=".23" stop-color="#51535a"/>
+      <stop offset=".74" stop-color="#80848b"/>
+      <stop offset=".95" stop-color="#dcddde"/>
+      <stop offset="1" stop-color="#575a60"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#bdbfc2"/>
+      <stop offset=".09" stop-color="#55585d"/>
+      <stop offset=".38" stop-color="#868a90"/>
+      <stop offset=".85" stop-color="#45484d"/>
+      <stop offset="1" stop-color="#acafb4"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#edge)" stroke="#414349" stroke-width="2">
+    <rect x="4" y="353" width="18" height="78" rx="7"/>
+    <rect x="4" y="494" width="18" height="141" rx="7"/>
+    <rect x="4" y="670" width="18" height="141" rx="7"/>
+    <rect x="874" y="557" width="18" height="221" rx="7"/>
+  </g>
+  <rect x="11" y="11" width="874" height="1818" rx="155" fill="url(#rail)" stroke="#55585c" stroke-width="2"/>
+  <rect x="15" y="15" width="866" height="1810" rx="151" fill="#141519" stroke="url(#edge)" stroke-width="5"/>
+  <rect x="22" y="22" width="852" height="1796" rx="144" fill="#050506" stroke="#292a2e" stroke-width="3"/>
+</svg>

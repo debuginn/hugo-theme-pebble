@@ -699,6 +699,10 @@ function detectTheme() {
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
+  // The saved preference can differ from the OS used by <picture> before JS runs.
+  document.querySelectorAll(".screen-pair > source").forEach((source) => {
+    source.media = theme === "dark" ? "all" : "not all";
+  });
   const icon = document.getElementById("site-favicon");
   if (!icon) return;
   const next = theme === "dark" ? icon.getAttribute("data-icon-dark") : icon.getAttribute("data-icon-light");
@@ -747,6 +751,10 @@ function loadChainNode(node) {
           const done = () => resolve();
           img.addEventListener("load", done, { once: true });
           img.addEventListener("error", done, { once: true });
+          const source = img.previousElementSibling;
+          if (source?.matches(".screen-pair > source[data-srcset]")) {
+            source.srcset = source.dataset.srcset;
+          }
           img.src = img.getAttribute("data-src");
         })
     )

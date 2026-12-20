@@ -484,6 +484,59 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
   cursor: default;
 }
 
+/* Unframed screens are 804 × 1748 in an 896 × 1840 device. Keep the
+   continuous vector rim separate from the screenshot and its rounded mask. */
+.screen-pair { display: contents; }
+.phone-frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 896 / 1840;
+  background: url("/assets/pebble/phone-frame.svg") center / contain no-repeat;
+}
+.screen-pair.phone-frame > img {
+  position: absolute;
+  inset: 2.5% auto auto calc(100% * 46 / 896);
+  width: calc(100% * 804 / 896);
+  height: 95%;
+  max-height: none;
+  border-radius: calc(100% * 120 / 804) / calc(100% * 120 / 1748);
+  will-change: auto;
+  transform: none;
+}
+.phone-frame::after {
+  content: "";
+  position: absolute;
+  top: calc(100% * 68 / 1840);
+  left: calc(100% * 323 / 896);
+  width: calc(100% * 250 / 896);
+  height: calc(100% * 74 / 1840);
+  border-radius: 999px;
+  background: #000;
+  pointer-events: none;
+}
+/* The fan clips its paint during swaps. Size screens and hit targets from
+   the same box, leaving room below for the rotated outer pair. */
+.hero-stage:has(.phone-frame) {
+  container-type: size;
+  --phone-height: min(60vh, 560px, 100cqh - 64px);
+}
+.hero-stage:has(.phone-frame) .hero-slot-hit {
+  height: var(--phone-height);
+  aspect-ratio: 896 / 1840;
+}
+.hero-stack-card .phone-frame {
+  width: min(100%, calc(var(--phone-height, 460px) * 896 / 1840));
+}
+@supports not (height: 1cqh) {
+  .hero-stack-card .phone-frame { width: min(100%, 218px); }
+  @media (max-width: 960px) {
+    .hero-stack-card .phone-frame { width: min(100%, 148px); }
+  }
+  @media (max-width: 640px) {
+    .hero-stack-card .phone-frame { width: min(100%, 117px); }
+  }
+}
+
 .hero-stack-card[data-pos="0"],
 .hero-stack-card.is-active {
   z-index: 6;
@@ -688,6 +741,18 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+.showbox:has(.phone-frame) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+.showbox .phone-frame {
+  width: min(100%, calc(100cqh * 896 / 1840));
+}
+@supports not (height: 1cqh) {
+  .showbox .phone-frame { height: 100%; margin: 0 auto; }
 }
 .showbox.big { width: 430px; height: 590px; right: 14px; top: 28px; z-index: 1; }
 .showbox.mid { width: 212px; height: 422px; right: 8px; top: 204px; transform: rotate(12deg); z-index: 3; }
@@ -1979,6 +2044,7 @@ body[data-lang="zh-Hant"] .social-set-hant {
   .hero-slot-hit-right-far { transform: translate3d(calc(-50% + 186px), 42px, 0) scale(0.86) rotate(13deg); clip-path: polygon(32% 0, 100% 0, 100% 100%, 52% 100%); }
   .hero-stack-card { width: min(820px, 92%); }
   .hero-shot { max-height: 560px; }
+  .hero-stage:has(.phone-frame) { --phone-height: min(560px, 100cqh - 52px); }
   .feature-showcase { position: relative; top: auto; min-height: 560px; }
   .showbox.big { width: min(392px, 76%); height: 540px; right: 16px; top: 22px; transform: none; z-index: 1; }
   .showbox.mid { width: min(200px, 36%); height: 380px; right: 12px; top: 214px; transform: rotate(12deg); z-index: 3; }
@@ -1992,6 +2058,7 @@ body[data-lang="zh-Hant"] .social-set-hant {
 @media (max-width: 960px) {
   html, body { overflow-x: clip; }
   .container { width: min(var(--content-w), calc(100% - 36px)); }
+  .hero-visual:has(.phone-frame) { margin-inline: -14px; }
   .hero-stage {
     height: clamp(360px, 62vw, 560px);
     padding-bottom: 0;
@@ -2138,20 +2205,25 @@ body[data-lang="zh-Hant"] .social-set-hant {
     height: 240px;
     border-radius: 20px;
   }
-  .hero-slot-hit-left-near { transform: translate3d(calc(-50% - 48px), 14px, 0) scale(0.92) rotate(-7deg); clip-path: polygon(0 0, 78% 0, 60% 100%, 0 100%); }
-  .hero-slot-hit-right-near { transform: translate3d(calc(-50% + 48px), 14px, 0) scale(0.92) rotate(7deg); clip-path: polygon(22% 0, 100% 0, 100% 100%, 40% 100%); }
-  .hero-slot-hit-left-far { transform: translate3d(calc(-50% - 100px), 28px, 0) scale(0.84) rotate(-11deg); clip-path: polygon(0 0, 70% 0, 50% 100%, 0 100%); }
-  .hero-slot-hit-right-far { transform: translate3d(calc(-50% + 100px), 28px, 0) scale(0.84) rotate(11deg); clip-path: polygon(30% 0, 100% 0, 100% 100%, 50% 100%); }
+  .hero-slot-hit-left-near { transform: translate3d(calc(-50% - var(--fan-near, 48px)), 14px, 0) scale(0.92) rotate(-7deg); clip-path: polygon(0 0, 78% 0, 60% 100%, 0 100%); }
+  .hero-slot-hit-right-near { transform: translate3d(calc(-50% + var(--fan-near, 48px)), 14px, 0) scale(0.92) rotate(7deg); clip-path: polygon(22% 0, 100% 0, 100% 100%, 40% 100%); }
+  .hero-slot-hit-left-far { transform: translate3d(calc(-50% - var(--fan-far, 100px)), 28px, 0) scale(0.84) rotate(-11deg); clip-path: polygon(0 0, 70% 0, 50% 100%, 0 100%); }
+  .hero-slot-hit-right-far { transform: translate3d(calc(-50% + var(--fan-far, 100px)), 28px, 0) scale(0.84) rotate(11deg); clip-path: polygon(30% 0, 100% 0, 100% 100%, 50% 100%); }
   .hero-stack-card { top: 6px; width: min(96%, 420px); }
+  .hero-stage:has(.phone-frame) {
+    --phone-height: 240px;
+    --fan-far: min(100px, 50cqw - 70px);
+    --fan-near: calc(var(--fan-far) * .48);
+  }
   .hero-shot {
     max-height: 240px;
     border-radius: 20px;
     box-shadow: none;
   }
-  .hero-stage.is-ready .hero-stack-card[data-pos="1"] { width: min(240px, 56%); transform: translate3d(calc(-50% - 48px), 14px, 0) scale(0.92) rotate(-7deg); }
-  .hero-stage.is-ready .hero-stack-card[data-pos="2"] { width: min(240px, 56%); transform: translate3d(calc(-50% + 48px), 14px, 0) scale(0.92) rotate(7deg); }
-  .hero-stage.is-ready .hero-stack-card[data-pos="3"] { width: min(184px, 40%); transform: translate3d(calc(-50% - 100px), 28px, 0) scale(0.84) rotate(-11deg); }
-  .hero-stage.is-ready .hero-stack-card[data-pos="4"] { width: min(184px, 40%); transform: translate3d(calc(-50% + 100px), 28px, 0) scale(0.84) rotate(11deg); }
+  .hero-stage.is-ready .hero-stack-card[data-pos="1"] { width: min(240px, 56%); transform: translate3d(calc(-50% - var(--fan-near, 48px)), 14px, 0) scale(0.92) rotate(-7deg); }
+  .hero-stage.is-ready .hero-stack-card[data-pos="2"] { width: min(240px, 56%); transform: translate3d(calc(-50% + var(--fan-near, 48px)), 14px, 0) scale(0.92) rotate(7deg); }
+  .hero-stage.is-ready .hero-stack-card[data-pos="3"] { width: min(184px, 40%); transform: translate3d(calc(-50% - var(--fan-far, 100px)), 28px, 0) scale(0.84) rotate(-11deg); }
+  .hero-stage.is-ready .hero-stack-card[data-pos="4"] { width: min(184px, 40%); transform: translate3d(calc(-50% + var(--fan-far, 100px)), 28px, 0) scale(0.84) rotate(11deg); }
   .feature-showcase { min-height: 400px; }
   .showbox.big { width: min(304px, 78%); height: 392px; right: 2px; top: 6px; transform: none; z-index: 1; }
   .showbox.mid { width: min(154px, 38%); height: 260px; right: -4px; top: 160px; transform: rotate(10deg); z-index: 3; }
@@ -3120,32 +3192,32 @@ html[dir="rtl"] .hero-stage.is-ready .hero-stack-card[data-pos="4"] {
   html[dir="rtl"] .showbox.mid { left: -4px; right: auto; transform: rotate(-10deg); }
   html[dir="rtl"] .showbox.small { right: 8px; left: auto; transform: rotate(12deg); }
   html[dir="rtl"] .hero-slot-hit-left-near {
-    transform: translate3d(calc(-50% + 48px), 14px, 0) scale(0.92) rotate(7deg);
+    transform: translate3d(calc(-50% + var(--fan-near, 48px)), 14px, 0) scale(0.92) rotate(7deg);
     clip-path: polygon(22% 0, 100% 0, 100% 100%, 40% 100%);
   }
   html[dir="rtl"] .hero-slot-hit-right-near {
-    transform: translate3d(calc(-50% - 48px), 14px, 0) scale(0.92) rotate(-7deg);
+    transform: translate3d(calc(-50% - var(--fan-near, 48px)), 14px, 0) scale(0.92) rotate(-7deg);
     clip-path: polygon(0 0, 78% 0, 60% 100%, 0 100%);
   }
   html[dir="rtl"] .hero-slot-hit-left-far {
-    transform: translate3d(calc(-50% + 100px), 28px, 0) scale(0.84) rotate(11deg);
+    transform: translate3d(calc(-50% + var(--fan-far, 100px)), 28px, 0) scale(0.84) rotate(11deg);
     clip-path: polygon(30% 0, 100% 0, 100% 100%, 50% 100%);
   }
   html[dir="rtl"] .hero-slot-hit-right-far {
-    transform: translate3d(calc(-50% - 100px), 28px, 0) scale(0.84) rotate(-11deg);
+    transform: translate3d(calc(-50% - var(--fan-far, 100px)), 28px, 0) scale(0.84) rotate(-11deg);
     clip-path: polygon(0 0, 70% 0, 50% 100%, 0 100%);
   }
   html[dir="rtl"] .hero-stage.is-ready .hero-stack-card[data-pos="1"] {
-    transform: translate3d(calc(-50% + 48px), 14px, 0) scale(0.92) rotate(7deg);
+    transform: translate3d(calc(-50% + var(--fan-near, 48px)), 14px, 0) scale(0.92) rotate(7deg);
   }
   html[dir="rtl"] .hero-stage.is-ready .hero-stack-card[data-pos="2"] {
-    transform: translate3d(calc(-50% - 48px), 14px, 0) scale(0.92) rotate(-7deg);
+    transform: translate3d(calc(-50% - var(--fan-near, 48px)), 14px, 0) scale(0.92) rotate(-7deg);
   }
   html[dir="rtl"] .hero-stage.is-ready .hero-stack-card[data-pos="3"] {
-    transform: translate3d(calc(-50% + 100px), 28px, 0) scale(0.84) rotate(11deg);
+    transform: translate3d(calc(-50% + var(--fan-far, 100px)), 28px, 0) scale(0.84) rotate(11deg);
   }
   html[dir="rtl"] .hero-stage.is-ready .hero-stack-card[data-pos="4"] {
-    transform: translate3d(calc(-50% - 100px), 28px, 0) scale(0.84) rotate(-11deg);
+    transform: translate3d(calc(-50% - var(--fan-far, 100px)), 28px, 0) scale(0.84) rotate(-11deg);
   }
 }
 

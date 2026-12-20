@@ -29,10 +29,8 @@
         <div class="hero-stage" data-hero-fan aria-label="{{ $heroImageAlt }}">
           {{- range $index, $item := $fanImages }}
           {{- $cardIndex := add $index 1 -}}
-          {{- $imgWidth := $item.width | default 1410 -}}
-          {{- $imgHeight := $item.height | default 2770 -}}
           <button class="hero-stack-card hero-stack-card-{{ $cardIndex }}{{ if eq $cardIndex 1 }} is-active{{ end }}" type="button" data-hero-card data-card-index="{{ $cardIndex }}" aria-label="{{ printf "Show screenshot %d" $cardIndex }}">
-            <img class="hero-shot" src="{{ $item.src }}" alt="{{ if eq $cardIndex 1 }}{{ $item.alt | default $heroImageAlt }}{{ else }}{{ "" }}{{ end }}" width="{{ $imgWidth }}" height="{{ $imgHeight }}" {{ if ne $cardIndex 1 }}aria-hidden="true"{{ end }} loading="{{ if eq $cardIndex 1 }}eager{{ else }}lazy{{ end }}" decoding="async" {{ if eq $cardIndex 1 }}fetchpriority="high"{{ end }} />
+            {{ partial "screenshot.html" (dict "image" $item "slot" "hero" "first" (eq $cardIndex 1) "alt" ($item.alt | default $heroImageAlt)) }}
           </button>
           {{- end }}
           <button class="hero-slot-hit hero-slot-hit-left-near" type="button" data-hero-slot="1" aria-label="Show left screenshot"></button>
@@ -93,8 +91,6 @@
         <aside class="feature-showcase">
           {{- range $index, $item := first 3 $featureShots }}
           {{- $slot := cond (eq $index 0) "big" (cond (eq $index 1) "mid" "small") -}}
-          {{- $imgWidth := $item.width | default 1410 -}}
-          {{- $imgHeight := $item.height | default 2770 -}}
           {{- $shotAlt := $item.alt | default "" | strings.TrimSpace -}}
           {{- if or (not $shotAlt) (hasPrefix $shotAlt "Pebble feature screenshot") -}}
             {{- $shotAlt = "" -}}
@@ -106,7 +102,7 @@
             {{- $shotAlt = $shotAlt | default (printf "Feature screenshot %d" (add $index 1)) -}}
           {{- end -}}
           <figure class="showbox {{ $slot }}">
-            <img src="{{ $item.src }}" alt="{{ $shotAlt }}" width="{{ $imgWidth }}" height="{{ $imgHeight }}" loading="lazy" decoding="async" />
+            {{ partial "screenshot.html" (dict "image" $item "slot" "feature" "alt" $shotAlt) }}
           </figure>
           {{- end }}
         </aside>
@@ -168,15 +164,10 @@
             {{- end -}}
             <div class="cta-mosaic-column">
               <div class="cta-mosaic-column-track" style="--cta-column-duration: {{ $duration }}; --cta-column-delay: {{ $delay }}; --cta-column-direction: {{ $direction }};">
+                {{- range seq 2 }}
                 {{- range $downloadShots }}
-                {{- $imgWidth := .width | default 1410 -}}
-                {{- $imgHeight := .height | default 2770 -}}
-                <figure class="cta-mosaic-card"><img data-src="{{ .src }}" alt="" width="{{ $imgWidth }}" height="{{ $imgHeight }}" decoding="async" /></figure>
+                <figure class="cta-mosaic-card">{{ partial "screenshot.html" (dict "image" . "slot" "mosaic" "alt" "") }}</figure>
                 {{- end }}
-                {{- range $downloadShots }}
-                {{- $imgWidth := .width | default 1410 -}}
-                {{- $imgHeight := .height | default 2770 -}}
-                <figure class="cta-mosaic-card"><img data-src="{{ .src }}" alt="" width="{{ $imgWidth }}" height="{{ $imgHeight }}" decoding="async" /></figure>
                 {{- end }}
               </div>
             </div>

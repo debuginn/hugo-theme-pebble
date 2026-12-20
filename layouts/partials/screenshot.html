@@ -1,0 +1,18 @@
+{{- $img := .image -}}
+{{- $hero := eq .slot "hero" -}}
+{{- $hidden := and $hero (not .first) -}}
+{{- $deferred := eq .slot "mosaic" -}}
+{{- $dark := $img.srcDark | default "" -}}
+{{- $phone := and $dark (eq site.Params.assets.screenshotFrame "phone") -}}
+{{- if $dark }}
+<picture class="screen-pair{{ if $phone }} phone-frame{{ end }}">
+  <source media="(prefers-color-scheme: dark)" {{ if $deferred }}data-srcset="{{ $dark }}"{{ else }}srcset="{{ $dark }}"{{ end }} />
+{{- end }}
+  <img {{ if $hero }}class="hero-shot"{{ end }}
+       {{ if $deferred }}data-src="{{ $img.src }}"{{ else }}src="{{ $img.src }}"{{ end }}
+       width="{{ $img.width | default 1410 }}" height="{{ $img.height | default 2770 }}"
+       alt="{{ if not $hidden }}{{ .alt }}{{ end }}"{{ if $hidden }} aria-hidden="true"{{ end }}
+       {{ if .first }}loading="eager" fetchpriority="high"{{ else if not $deferred }}loading="lazy"{{ end }} decoding="async" />
+{{- if $dark }}
+</picture>
+{{- end -}}
