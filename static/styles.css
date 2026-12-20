@@ -954,7 +954,8 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
 #pricing .section-desc {
   text-align: center;
 }
-#pricing .eyebrow {
+#pricing .eyebrow,
+.pricing-compare-section .eyebrow {
   display: flex;
   width: fit-content;
   margin-left: auto;
@@ -1022,21 +1023,6 @@ main .container { width: min(var(--main-w), calc(100% - 64px)); }
 .pricing-compare-section .section-title,
 .pricing-compare-section .section-desc {
   text-align: center;
-}
-.pricing-compare-section .eyebrow,
-:root[data-theme="dark"] .pricing-compare-section .eyebrow {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 8px;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent-2);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
 }
 .pricing-compare-section .section-title {
   font-size: clamp(28px, 4vw, 36px);

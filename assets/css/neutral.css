@@ -74,9 +74,9 @@
   color: var(--link);
   background: var(--tone-active);
 }
-:root :is(.pc-strong, .pc-head.is-featured .pc-price, .pc-mcard.is-featured .pc-price, .footer-ai-tag),
-:root[data-theme="dark"] .pricing-compare-section .eyebrow,
-:root .pricing-compare-section .eyebrow { color: var(--link); }
+:root :is(.pc-strong, .pc-head.is-featured .pc-price, .pc-mcard.is-featured .pc-price, .footer-ai-tag) {
+  color: var(--link);
+}
 :root .pc-desktop,
 :root .pc-tabs,
 :root .pc-mcard,
