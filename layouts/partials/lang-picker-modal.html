@@ -21,7 +21,7 @@
       {{- range partial "compat/languages.html" . }}
       {{- $itemMeta := partial "lang-meta.html" (dict "lang" . "defaultLang" $defaultLang) -}}
       {{- $langHref := index $pageTranslations $itemMeta.appLang | default $itemMeta.route -}}
-      <a href="{{ $langHref }}" data-lang-modal-option="{{ $itemMeta.appLang }}">{{ $itemMeta.label }}</a>
+      <a href="{{ $langHref }}" data-lang-modal-option="{{ $itemMeta.appLang }}">{{ $itemMeta.label | default (partial "compat/language-label.html" .) }}</a>
       {{- end }}
     </div>
   </div>

@@ -85,6 +85,14 @@ PY
 
 build base
 verify base
+# Existing consumers can override lang-meta without the newer label field.
+mkdir -p "$theme/exampleSite/layouts/partials"
+sed '/"label" (partial "compat\/language-label.html" \$lang)/d' "$theme/layouts/partials/lang-meta.html" > "$theme/exampleSite/layouts/partials/lang-meta.html"
+build legacy-meta-override
+verify legacy-meta-override
+rm "$theme/exampleSite/layouts/partials/lang-meta.html"
+
+
 
 # Exercise each data API with a nonempty project-owned fixture. Do not modify
 # real site data or example content in the source checkout.
