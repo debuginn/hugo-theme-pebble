@@ -1,6 +1,6 @@
 {{- $platform := dict -}}
 {{- if .Page.Params.channelButtons -}}
-  {{- $channels := site.Data.channel_links | default dict -}}
+  {{- $channels := (partial "compat/data.html" site).channel_links | default dict -}}
   {{- $hosts := $channels.hosts | default dict -}}
   {{- $platforms := $channels.platforms | default dict -}}
   {{- $host := strings.TrimPrefix "www." ((urls.Parse .Destination).Hostname | lower) -}}

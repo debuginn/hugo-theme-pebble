@@ -1,0 +1,9 @@
+{{- /* Language.Label replaced LanguageName in v0.158. */ -}}
+{{- $label := "" -}}
+{{- if ge hugo.Version "0.158.0" -}}
+  {{- $label = .Label -}}
+{{- else -}}
+  {{- /* Optional fallback for a modern config used by an older binary. */ -}}
+  {{- $label = index .Params "pebblelanguagelabel" | default .LanguageName -}}
+{{- end -}}
+{{- return ($label | default .Lang) -}}

@@ -1,0 +1,10 @@
+{{- /* The removed Site.Languages API returned languages, not sites. */ -}}
+{{- $languages := slice -}}
+{{- if ge hugo.Version "0.156.0" -}}
+  {{- range partial "compat/sites.html" . -}}
+    {{- $languages = $languages | append .Language -}}
+  {{- end -}}
+{{- else -}}
+  {{- $languages = site.Languages -}}
+{{- end -}}
+{{- return $languages -}}

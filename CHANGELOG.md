@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Restore compatibility with Hugo 0.173 while keeping the 0.147.1 minimum.
+  Select site/data and language APIs per Hugo version, use dedicated page metadata
+  methods, and migrate the bundled example configuration to modern locale/label keys.
+- Add a repeatable build smoke test for multilingual navigation and data-driven
+  pricing, activity channels, and root llms.txt.
+
 ## v1.2.1 — 2026-12-20
 
 - Keep the sticky header in place when the language picker opens. Restore

@@ -4,7 +4,7 @@
   then data/llms.*, then params.llms, then pages discovered on the site.
 */ -}}
 {{- $page := site.GetPage "/llms" -}}
-{{- $data := site.Data.llms | default dict -}}
+{{- $data := (partial "compat/data.html" site).llms | default dict -}}
 {{- $param := site.Params.llms | default dict -}}
 {{- $raw := "" -}}
 {{- with $page -}}
@@ -59,8 +59,8 @@
   {{- end -}}
   {{- $sections = slice (dict "title" "Pages" "links" $links) -}}
   {{- $langLinks := slice -}}
-  {{- range site.Sites -}}
-    {{- $name := .Language.LanguageName | default .Language.Lang -}}
+  {{- range partial "compat/sites.html" . -}}
+    {{- $name := partial "compat/language-label.html" .Language -}}
     {{- $note := "" -}}
     {{- with .Home -}}
       {{- $note = strings.TrimSpace (replaceRE `\s+` " " (.Description | plainify)) -}}

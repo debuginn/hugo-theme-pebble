@@ -1,9 +1,9 @@
 {{- $schedule := dict -}}
 {{- $languages := slice -}}
-{{- range .Languages -}}
+{{- range partial "compat/languages.html" . -}}
   {{- $languages = $languages | append .Lang -}}
 {{- end -}}
-{{- range $lang, $plans := .Data.pricing_schedule -}}
+{{- range $lang, $plans := (partial "compat/data.html" .).pricing_schedule -}}
   {{- if not (and (in $languages $lang) (reflect.IsMap $plans)) -}}
     {{- errorf "pricing_schedule: expected a table for a configured language, got %q" $lang -}}
     {{- continue -}}

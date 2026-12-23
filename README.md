@@ -16,7 +16,7 @@ Pebble is a Hugo theme for product showcase sites with:
 
 ## Requirements
 
-- Hugo `>= 0.147.1`
+- Hugo `>= 0.147.1` (tested with 0.147.1, 0.156.0, 0.158.0, 0.172.4, and 0.173.0)
 - A Hugo site that provides its own content, `i18n/`, assets, and configuration
 
 ## Install
@@ -38,6 +38,32 @@ Run the bundled example site locally from the theme repository:
 ```bash
 hugo server --source exampleSite --themesDir ../..
 ```
+
+### Hugo compatibility
+
+Pebble selects the modern site/data APIs on Hugo 0.156+ and the modern language-label
+API on Hugo 0.158+. Older versions down to 0.147.1 retain the legacy template path.
+The existing minimum version has not changed.
+
+When upgrading your **site's Hugo binary**, use `locale` instead of `languageCode`
+and `label` instead of `languageName` in project configuration. These legacy keys
+are removed in Hugo 0.173.0; the theme cannot repair invalid project configuration
+at template time. If you remain on the old binary, your existing config is supported.
+For one multilingual config shared with both old and new binaries, `label` is read
+by the modern Hugo version and an optional per-language `params.pebbleLanguageLabel`
+provides the display name on older versions (see `exampleSite/hugo.toml`).
+
+Run the compatibility smoke test with each installed Hugo binary:
+
+```bash
+bash scripts/test-hugo-compat.sh /path/to/hugo-0.147.1
+bash scripts/test-hugo-compat.sh /path/to/hugo-0.173.0
+```
+
+The test builds a temporary copy of the example with both ordinary and data-driven
+content. It checks multilingual navigation, metadata, one root `llms.txt`, scheduled
+pricing, and activity channel links. It does not change your installed Hugo version.
+It requires Bash and Python 3.
 
 The bundled `exampleSite/` does not use a directory-per-language content layout such as `content/zh/_index.md`.
 It keeps the sample setup smaller by using Hugo translation files like `content/_index.zh.md` and `content/privacy/_index.zh.md`.
@@ -87,7 +113,7 @@ Example `hugo.toml`:
 
 ```toml
 baseURL = "https://example.com/"
-languageCode = "en-us"
+locale = "en-US"
 title = "Pebble"
 theme = "hugo-theme-pebble"
 defaultContentLanguage = "en"
@@ -458,7 +484,7 @@ Optional `label`, `ariaLabel`, and `href` override the pill. `ariaLabel` falls b
 A content file overrides params:
 
 - `content/llms.md` with `headless: true`. A non-empty body is published as the whole file. Otherwise `title`, `summary`, and `sections` in front matter are used.
-- `data/llms.toml` or `data/llms.yaml` (`site.Data.llms`) with the same `title`, `summary`, and `sections` fields.
+- `data/llms.toml` or `data/llms.yaml` with the same `title`, `summary`, and `sections` fields.
 
 Order is the headless page, then `data/llms`, then `params.llms`, then the discovered pages.
 

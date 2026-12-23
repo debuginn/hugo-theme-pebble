@@ -2,7 +2,7 @@
 <main class="list-main">
   <section class="section">
     <div class="container list-wrap">
-      {{- with .Params.description }}
+      {{- with .Description }}
       <p class="eyebrow">{{ . }}</p>
       {{- end }}
       <h1 class="list-title">{{ .Title }}</h1>
@@ -22,7 +22,7 @@
         {{- if not $pending }}{{ $visible = add $visible 1 }}{{ end -}}
         <article class="list-card"{{ if index $schedule.windows .RelPermalink }} data-activity-entry="{{ .RelPermalink }}"{{ end }}{{ if $pending }} hidden{{ end }}>
           <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-          {{- with .Params.description }}
+          {{- with .Description }}
           <p>{{ . }}</p>
           {{- else }}
           {{- with .Summary }}

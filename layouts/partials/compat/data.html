@@ -1,0 +1,8 @@
+{{- /* Read project data via the API of the running Hugo version. Pass a site. */ -}}
+{{- $data := dict -}}
+{{- if ge hugo.Version "0.156.0" -}}
+  {{- $data = hugo.Data -}}
+{{- else -}}
+  {{- $data = .Data -}}
+{{- end -}}
+{{- return $data -}}

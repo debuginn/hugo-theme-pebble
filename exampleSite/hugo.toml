@@ -1,5 +1,5 @@
 baseURL = "https://pebble.debuginn.com/"
-languageCode = "en-us"
+locale = "en-US"
 title = "Pebble"
 theme = "hugo-theme-pebble"
 defaultContentLanguage = "en"
@@ -94,13 +94,17 @@ year = "2026"
 # publicSecurityText = "京公网安备 11010502030143号"
 
 [languages.en]
-languageName = "English"
+label = "English"
 weight = 1
 
 # One /llms.txt at the site root. Other languages keep the default home outputs
 # and are linked from that file. RSS stays on the English home.
 [languages.en.outputs]
 home = ["HTML", "RSS", "llms"]
+
+# Native `label` is used by Hugo 0.158+; this supplies the same text on older Hugo.
+[languages.en.params]
+pebbleLanguageLabel = "English"
 
 [[languages.en.menu.main]]
 identifier = "navFeatures"
@@ -128,8 +132,11 @@ url = "/privacy/"
 weight = 2
 
 [languages.zh]
-languageName = "简体中文"
+label = "简体中文"
 weight = 2
+
+[languages.zh.params]
+pebbleLanguageLabel = "简体中文"
 
 [[languages.zh.menu.main]]
 identifier = "navFeatures"
@@ -157,8 +164,11 @@ url = "/privacy/"
 weight = 2
 
 [languages.zh-hant]
-languageName = "繁體中文"
+label = "繁體中文"
 weight = 3
+
+[languages.zh-hant.params]
+pebbleLanguageLabel = "繁體中文"
 
 [[languages.zh-hant.menu.main]]
 identifier = "navFeatures"

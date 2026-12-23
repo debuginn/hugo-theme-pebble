@@ -14,7 +14,7 @@
         {{- range $pages }}
         <article class="list-card">
           <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-          {{- with .Params.description }}
+          {{- with .Description }}
           <p>{{ . }}</p>
           {{- else }}
           {{- with .Summary }}

@@ -38,6 +38,7 @@
 {{- $item := index $meta $key | default (dict "app" "en" "html" "en" "og" "en_US" "json" "en" "dir" "ltr") -}}
 {{- return (dict
   "key" $key
+  "label" (partial "compat/language-label.html" $lang)
   "route" $route
   "appLang" (index $item "app")
   "htmlLang" (index $item "html")

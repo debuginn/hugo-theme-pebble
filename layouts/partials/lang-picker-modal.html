@@ -18,10 +18,10 @@
       <button class="lang-modal-close" type="button" data-lang-modal-close aria-label="{{ index $closeLabels $current | default "Close" }}">×</button>
     </div>
     <div class="lang-modal-grid">
-      {{- range site.Languages }}
+      {{- range partial "compat/languages.html" . }}
       {{- $itemMeta := partial "lang-meta.html" (dict "lang" . "defaultLang" $defaultLang) -}}
       {{- $langHref := index $pageTranslations $itemMeta.appLang | default $itemMeta.route -}}
-      <a href="{{ $langHref }}" data-lang-modal-option="{{ $itemMeta.appLang }}">{{ .LanguageName }}</a>
+      <a href="{{ $langHref }}" data-lang-modal-option="{{ $itemMeta.appLang }}">{{ $itemMeta.label }}</a>
       {{- end }}
     </div>
   </div>

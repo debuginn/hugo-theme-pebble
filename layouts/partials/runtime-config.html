@@ -3,7 +3,7 @@
 {{- $pathLangMap := dict -}}
 {{- $routeMap := dict -}}
 
-{{- range site.Languages -}}
+{{- range partial "compat/languages.html" . -}}
   {{- $langMeta := partial "lang-meta.html" (dict "lang" . "defaultLang" $defaultLang) -}}
   {{- $supportedLangs = $supportedLangs | append $langMeta.appLang -}}
   {{- $routeMap = merge $routeMap (dict $langMeta.appLang $langMeta.route) -}}
