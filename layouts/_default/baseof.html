@@ -352,9 +352,7 @@
       gtag("config", {{ printf "%q" . | safeJS }});
     </script>
     {{- end }}
-  {{- if site.Params.buildVersion }}
-  <link rel="stylesheet" href="{{ "css/build-version.css" | relURL }}">
-{{- end }}
+
 </head>
   <body{{ if not .IsHome }} class="legal-page" data-page-title-key="{{ .Params.pageTitleKey }}"{{ end }}{{ with $contactEmail }} data-contact-email="{{ . }}"{{ end }}{{ with $socialWechatQr }} data-wechat-qr="{{ . }}"{{ end }}>
     <header class="topbar">
@@ -520,7 +518,7 @@
                 <a href="https://beian.mps.gov.cn/#/query/webSearch?code={{ . }}" target="_blank" rel="noopener noreferrer">{{ site.Params.copyright.publicSecurityText | default (printf "公网安备 %s号" .) }}</a>
               </p>
               {{- end }}
-              <p class="footer-credit">Built with <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>, theme <a href="https://github.com/debuginn/hugo-theme-pebble" target="_blank" rel="noopener noreferrer">Pebble</a>{{ partial "build-version.html" (dict "version" site.Params.buildVersion "id" "pebble-build-version") }} designed by <a href="https://blog.debuginn.com/" target="_blank" rel="noopener noreferrer">Debuginn</a>.</p>
+              <p class="footer-credit">Built with <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>, theme <a href="https://github.com/debuginn/hugo-theme-pebble" target="_blank" rel="noopener noreferrer">Pebble</a> designed by <a href="https://blog.debuginn.com/" target="_blank" rel="noopener noreferrer">Debuginn</a>.</p>
             </div>
           </div>
         </div>
