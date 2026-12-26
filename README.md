@@ -14,23 +14,6 @@ Pebble is a Hugo theme for product showcase sites with:
 - legal pages
 - lightweight list/taxonomy templates
 
-## Release versioning
-
-Future public releases use `YYYYMMDD` followed by the short Git commit ID, for
-example `20261226a1b2c3d`. The date is generated at release time, and the ID is
-from the exact checked-out revision. Run `scripts/release-version.sh` from the
-checkout to generate the version; create a new annotated tag for that commit
-only after checks pass. Existing tags remain valid and must not be moved.
-
-Website builds may provide `params.buildVersion` as the full date+commit value.
-The footer displays only the Git short ID as plain text. The complete dated
-version remains available to build tooling.
-
-Hugo/Go module consumers can pin the exact commit (Go will resolve it to a
-valid pseudo-version). Existing semantic tags continue to resolve; the public
-release identifier does not replace Hugo's compatibility minimum or Go's
-module version syntax.
-
 ## Requirements
 
 - Hugo `>= 0.147.1` (tested with 0.147.1, 0.156.0, 0.158.0, 0.172.4, and 0.173.0)
