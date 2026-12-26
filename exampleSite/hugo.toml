@@ -12,7 +12,7 @@ tag = "tags"
 defaultLang = "en"
 
 [params.theme]
-version = "v1.2.1"
+version = "dev"
 
 [params.assets]
 brandName = "iAssets"
@@ -20,7 +20,7 @@ logo = "/assets/pebble-light.svg"
 logoDark = "/assets/pebble-dark.svg"
 logoAlt = "iAssets logo"
 downloadQr = "/assets/qr-download.png"
-version = "example-v1.2.1"
+version = "dev"
 
 [params.contact]
 email = "hello@example.com"
