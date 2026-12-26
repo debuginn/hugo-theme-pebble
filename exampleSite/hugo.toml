@@ -8,6 +8,9 @@ enableRobotsTXT = true
 [taxonomies]
 tag = "tags"
 
+[params]
+buildVersion = ""
+
 [params.i18n]
 defaultLang = "en"
 
