@@ -8,14 +8,11 @@ enableRobotsTXT = true
 [taxonomies]
 tag = "tags"
 
-[params]
-buildVersion = ""
-
 [params.i18n]
 defaultLang = "en"
 
 [params.theme]
-version = "dev"
+version = "v1.2.1"
 
 [params.assets]
 brandName = "iAssets"
@@ -23,7 +20,7 @@ logo = "/assets/pebble-light.svg"
 logoDark = "/assets/pebble-dark.svg"
 logoAlt = "iAssets logo"
 downloadQr = "/assets/qr-download.png"
-version = "dev"
+version = "example-v1.2.1"
 
 [params.contact]
 email = "hello@example.com"
