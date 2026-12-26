@@ -354,7 +354,6 @@
     {{- end }}
   {{- if site.Params.buildVersion }}
   <link rel="stylesheet" href="{{ "css/build-version.css" | relURL }}">
-  <script defer src="{{ "js/build-version.js" | relURL }}"></script>
 {{- end }}
 </head>
   <body{{ if not .IsHome }} class="legal-page" data-page-title-key="{{ .Params.pageTitleKey }}"{{ end }}{{ with $contactEmail }} data-contact-email="{{ . }}"{{ end }}{{ with $socialWechatQr }} data-wechat-qr="{{ . }}"{{ end }}>
