@@ -497,7 +497,8 @@
             </div>
             </div>
             <div class="footer-meta">
-              <p>© Copyright {{ site.Params.copyright.year }}. All rights reserved.</p>
+              <p>© Copyright <span id="copyright-year">{{ now.Year }}</span>. All rights reserved.</p>
+              <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
               {{- $isChinese := hasPrefix .Site.Language.Lang "zh" -}}
               {{- $icp := and $isChinese site.Params.copyright.icp -}}
               {{- if or $llmsEnabled $icp }}

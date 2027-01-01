@@ -160,7 +160,7 @@ yearly = "29"
 lifetime = "99"
 
 [params.copyright]
-year = "2026"
+# The year follows the visitor's local date; without JavaScript it uses the build year.
 
 [[languages.en.menu.main]]
 identifier = "navFeatures"
